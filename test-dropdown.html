@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>下拉框测试</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/element-plus/dist/index.full.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+</head>
+<body>
+    <div id="app">
+        <h2>下拉框测试</h2>
+        <el-select v-model="selectedValue" placeholder="请选择" style="width: 300px;">
+            <el-option
+                v-for="item in options"
+                :key="item.value"
+                :label="item.label"
+                :value="item.value"
+            />
+        </el-select>
+        <p>选中的值: {{ selectedValue }}</p>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+        const { ElSelect, ElOption } = ElementPlus;
+
+        createApp({
+            components: {
+                ElSelect,
+                ElOption
+            },
+            data() {
+                return {
+                    selectedValue: '',
+                    options: [
+                        { value: 'option1', label: '选项1' },
+                        { value: 'option2', label: '选项2' },
+                        { value: 'option3', label: '选项3' }
+                    ]
+                }
+            }
+        }).use(ElementPlus).mount('#app');
+    </script>
+</body>
+</html>
